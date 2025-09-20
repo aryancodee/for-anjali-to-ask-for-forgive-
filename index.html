@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display&display=swap" rel="stylesheet">
+<style>
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+  background: #111;
+}
+
+.slide {
+  display: none;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  position: absolute;
+  width: 100%;
+  top: 0; left: 0;
+  opacity: 0; transform: scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.slide.active {
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 20px; }
+p { font-size: 1.2rem; margin-bottom: 30px; white-space: pre-line; text-shadow: 0 0 5px #fff; }
+
+.button {
+  display: block;
+  margin: 15px auto;
+  padding: 15px 40px;
+  font-size: 18px;
+  border: 2px solid #fff;
+  border-radius: 30px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+}
+.button.show {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+.button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Mobile optimization */
+@media (max-width: 480px) {
+  .button {
+    padding: 10px 25px;
+    font-size: 16px;
+  }
+  h1 { font-size: 2rem; }
+  p { font-size: 1rem; }
+}
+
+/* Animated background */
+@keyframes gradientBG {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+[data-bg="animate"] {
+  background: linear-gradient(270deg,#00008B,#4169E1,#87CEFA);
+  background-size:600% 600%;
+  animation:gradientBG 15s ease infinite;
+}
+
+/* Button colors */
+#btn1-dark { background: linear-gradient(to right,#00008B,#4169E1); color:white; }
+#btn1-yellow { background: linear-gradient(to right,#FFD700,#FFB84D); color:black; }
+#btn2-dark { background: linear-gradient(to right,#000080,#00008B); color:white; }
+#btn2-yellow { background: linear-gradient(to right,#FFA500,#FF8C00); color:white; }
+#slide4-peach { background: linear-gradient(to right,#FFDAB9,#FFCBA4); color:black; }
+#slide4-brown { background: linear-gradient(to right,#D2691E,#8B4513); color:white; }
+#slide5-green { background: linear-gradient(to right,#32CD32,#228B22); color:white; }
+#slide6-violet { background: linear-gradient(to right,#8A2BE2,#9932CC); color:white; }
+#slide6-red { background: linear-gradient(to right,#FF0000,#B22222); color:white; }
+
+#slide7 h1 {
+  font-family:'Pacifico', cursive;
+  font-size:3rem;
+  color:#FFD700;
+  text-shadow:2px 2px 8px rgba(0,0,0,0.5);
+}
+
+.emoji-shake { display:inline-block; animation: shake 0.5s infinite; }
+@keyframes shake { 0%,100%{transform:translateX(0);}25%{transform:translateX(-3px);}50%{transform:translateX(3px);}75%{transform:translateX(-3px);} }
+
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<div id="slide1" class="slide active" data-bg="animate">
+  <h1>Who are you?</h1>
+  <button id="btn1-dark" class="button" data-next="slide2">Anjali Soni (Madam Ji)</button>
+  <button id="btn1-yellow" class="button" data-next="slide5">Garima Soni</button>
+</div>
+
+<!-- Slide 2 -->
+<div id="slide2" class="slide" data-bg="animate">
+  <h1>THIS MESSAGE IS FROM ARYAN PATEL TO ANJALI SONI</h1>
+  <p id="slide2-text">Sorry for that day I don't know when this message will reach you.. I had so much pain in my body that day and I was angry on something that day so I was putting all my anger <span class="emoji-shake">🤬</span> on you. This will not happen in future again.</p>
+  <button id="btn2-dark" class="button" data-next="slide4">ja tu bhi kya yaad rakaga tuja maaf kiya</button>
+  <button id="btn2-yellow" class="button">No, I will not forgive you</button>
+</div>
+
+<!-- Slide 4 -->
+<div id="slide4" class="slide" data-bg="animate">
+  <h1>MY PROMISE IF YOU FORGIVE ME</h1>
+  <p data-fulltext="1. I will always text you first.
+2. I will not irritated you with your bf Yougesh's name.
+3. I will not irritate you with Deepaanshu's name.
+4. I will not use the name of Garima Soni in Insta chat.
+5. I will not make fun of your height.
+6. I will not do any prank which you hate.
+7. I will not use any gali on Insta chat."></p>
+  <button id="slide4-peach" class="button">Yaad se ye sab kam karna nahi to bahut marugi!</button>
+  <button id="slide4-brown" class="button" data-next="slide6">Ya sab karne ki ko jarurat nahi ha</button>
+</div>
+
+<!-- Slide 5 -->
+<div id="slide5" class="slide" data-bg="animate">
+  <h1>This message is not for you</h1>
+  <button id="slide5-green" class="button" data-next="slide1">Go back to Main Screen</button>
+</div>
+
+<!-- Slide 6 -->
+<div id="slide6" class="slide" data-bg="animate">
+  <h1>MESSAGE FOR ANJALI SONI</h1>
+  <p>Tere ko irritate karne me bahut zyada maza aata hai, Anjali. Lekin tu bahut jaldi gussa (angry 🤬) ho jati hai aur bahut jaldi ro deti hai. Itna jaldi nahi rona chahiye, bhai! Jab bhi mujhe thoda sa maza aata hai, tara ko irritate karte waqt tu rona start kar deti hai, aur ek chhota sa mazak ko bhi tu itna serious le leti hai ki mujhe tara ko 1 ghanta (hours)tak samjhana padta hai ki wo sirf ek mazak tha</p>
+  <button id="slide6-violet" class="button">Agar tu mereko fir kabhi bhi irritate kiya to mai tara ko bahut marungi</button>
+  <button id="slide6-red" class="button" data-next="slide7">Thik ha na tu mara ko irritate kar lana ma nahi rougi</button>
+</div>
+
+<!-- Slide 7 -->
+<div id="slide7" class="slide" data-bg="animate">
+  <h1 data-fulltext="THANK YOU FOR FORGIVING ME"></h1>
+</div>
+
+<script>
+// Typing effect
+function typeText(el, cb){
+  const full = el.dataset.fulltext;
+  if(!full){ cb && cb(); return; }
+  el.textContent='';
+  let i=0;
+  const int=setInterval(()=>{
+    el.textContent+=full.charAt(i);
+    i++;
+    if(i>=full.length){ clearInterval(int); cb && cb(); }
+  },40);
+}
+
+// Show slide with animations
+function showSlide(id){
+  document.querySelectorAll('.slide').forEach(s=>{
+    s.classList.remove('active');
+    s.querySelectorAll('.button').forEach(b=>b.classList.remove('show'));
+  });
+  const slide=document.getElementById(id);
+  slide.classList.add('active');
+
+  const buttons=slide.querySelectorAll('.button');
+  const p=slide.querySelector('p[data-fulltext]');
+  const h1=slide.querySelector('h1[data-fulltext]');
+  let cb=()=>buttons.forEach((b,i)=>setTimeout(()=>b.classList.add('show'),i*250));
+
+  if(p) typeText(p,cb);
+  else if(h1) typeText(h1,cb);
+  else cb();
+}
+
+// Navigation
+document.querySelectorAll('[data-next]').forEach(btn=>{
+  btn.addEventListener('click',()=>showSlide(btn.dataset.next));
+});
+
+// Runaway effect for buttons
+function makeRunaway(btn){
+  btn.addEventListener('mouseover',()=>{
+    btn.style.position='absolute';
+    btn.style.left=`${Math.random() * (window.innerWidth - btn.offsetWidth)}px`;
+    btn.style.top=`${Math.random() * (window.innerHeight - btn.offsetHeight)}px`;
+    btn.style.background=`hsl(${Math.random()*360},80%,60%)`;
+  });
+}
+
+// Apply runaway to specific buttons
+makeRunaway(document.getElementById('btn2-yellow'));
+makeRunaway(document.getElementById('slide4-peach'));
+makeRunaway(document.getElementById('slide6-violet'));
+
+// Show initial slide1 buttons
+document.querySelectorAll('#slide1 .button').forEach(b=>b.classList.add('show'));
+</script>
+
+</body>
+</html>
+
